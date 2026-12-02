@@ -9,7 +9,7 @@
   <h1> Evaluacion de credito </h1>
   <hr>
 
-<form>
+<form action="/evaluar" method="POST">
 
     <label for="Nombre_de_Cliente">Nombre de Cliente</label>
     <input type="text" id="Nombre_de_Cliente" name="Nombre_de_Cliente" placeholder="Nombre de Cliente" />
@@ -26,6 +26,8 @@
         {% endfor %}
     </select>
     
+    <input type="hidden" id="giro_seleccionado" name="giro_seleccionado" value="">
+
     <br><br>
 
     <div id="form_comercio" style="display: none;">
@@ -380,6 +382,7 @@
 
         const opcionSeleccionada = this.options[this.selectedIndex];
         const giro = opcionSeleccionada.dataset.giro;
+        document.getElementById("giro_seleccionado").value = giro || "";
 
         if (giro === "comercio"){
             divComercio.style.display = "block";
