@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluacion de Credito</title>
+</head>
+<body>
+  <h1> Evaluacion de credito </h1>
+  <hr>
+
+<form>
+
+    <label for="Nombre_de_Cliente">Nombre de Cliente</label>
+    <input type="text" id="Nombre_de_Cliente" name="Nombre_de_Cliente" placeholder="Nombre de Cliente" />
+    <label for="Nombre_de_Negocio">Nombre de Negocio</label>
+    <input type="text" id="Nombre_de_Negocio" name="Nombre_de_Negocio" placeholder="Nombre de Negocio"/>  
+
+    <label for="Tipo_de_negocio">Tipo de negocio</label>
+    <select name="Tipo_de_negocio" id="Tipo_de_negocio">
+        <option value=""></option>
+        {% for fila in negocios %}
+            <option value="{{ fila['el negocio'] }}" data-giro="{{ fila['el giro'] }}">
+            {{ fila['el negocio'] }}
+            </option>
+        {% endfor %}
+    </select>
+    
+    <br><br>
+
+    <div id="form_comercio" style="display: none;">
+        <h3>Evaluacion de Comercio</h3>
+        <label for="ventas_comercio">Ventas mensuales ($):</label>
+        <input type="number" id="ventas_comercio" name="ventas_comercio" step="any"><br><br>
+
+        <label for="costo_mercancia">Costo de la mercancia vendida ($):</label>
+        <input type="number" id="costo_mercancia" name="costo_mercancia" value="0" step="any"><br><br>
+
+        <label for="merma_comercio">Porcentaje de merma estimada ($):</label>
+        <input  type="number" id="gastos_comercio" name="gastos_comercio" step="any"><br><br>
+
+        <label for="gastos_de_comercio">Gastos operativos mensuales (renta, luz, sueldos) ($):</label>
+        <input type="number" id="gastos_comercio" name="gasto_comercio" step="any"><br><br>
+    </div>
+
+    <div id="form_servicio" style="display: none;">
+        <h3>Evaluacion de Servicios</h3>
+        <label for="ingresos_servicios">Ingresos mensuales por servicio ($):</label>
+        <input type="number" id="ingresos_servi" name="ingresos_servicios" step="any"><br><br>
+
+        <label for="insumos_servicio">Porcentaje estimado de insumos/gas/consumibles ($):</label>
+        <input type="number" id="insumos_servicio" name="insumos_servicio" value="10" step="any"><br><br>
+
+        <label for="gastos_servicio">Gastos operativos mensuales (renta, luz, nomina) ($):</label>
+        <input type="number" id="gastos_servicio" name="gastos_servicio" step="any"><br><br>
+    </div>
+
+    <div id="form_productor" style="display: none;">
+        <h3>Evaluacion de Productor</h3>
+        <label for="meses_ciclo">Duracion de ciclo productivo (en meses):</label>
+        <input type="number" id="meses_ciclo" name="meses_ciclo" min="1"><br><br>
+
+        <label for="ingreso_ciclo">Ingreso total esperado al final del ciclo ($):</label>
+        <input type="number" id="ingreso_ciclo" name="ingreso_ciclo" step="any"><br><br>
+
+        <label for="costo_ciclo">Costo total de producción de ciclo (materia prima, alimentos, etc.) ($):</label>
+        <input type="number" id="costo_ciclo" name="costo_ciclo" step="any"><br><br>
+
+        <label for="gastos_productor">Gastos fijos mensuales (renta, mantenimiento, sueldos) ($):</label>
+        <input type="number" id="gastos_productor" name="gastos_productor" step="any"><br><br>
+    </div>
+
+    <button type="submit">Calcular Evaluacion</button>
+</form>
+
+<script>
+    const selectorNegocio = document.getElementById("Tipo_de_negocio");
+    const divComercio = document.getElementById("form_comercio");
+    const divServicio = document.getElementById("form_servicio");
+    const divProductor = document.getElementById("form_productor");
+
+    selectorNegocio.addEventListener("change", function() {
+        divComercio.style.display = "none";
+        divServicio.style.display = "none";
+        divProductor.style.display = "none";
+
+        const opcionSeleccionada = this.options[this.selectedIndex];
+        const giro = opcionSeleccionada.dataset.giro;
+
+        if (giro === "comercio"){
+            divComercio.style.display = "block";
+        } else if (giro === "servicio"){
+            divServicio.style.display = "block";
+        } else if (giro === "productor"){
+            divProductor.style.display = "block";
+        }
+    });
+</script>
+</body>
+</html>
