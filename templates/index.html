@@ -29,45 +29,339 @@
     <br><br>
 
     <div id="form_comercio" style="display: none;">
-        <h3>Evaluacion de Comercio</h3>
-        <label for="ventas_comercio">Ventas mensuales ($):</label>
-        <input type="number" id="ventas_comercio" name="ventas_comercio" step="any"><br><br>
+        <h3>Evaluación de Comercio</h3>
 
-        <label for="costo_mercancia">Costo de la mercancia vendida ($):</label>
-        <input type="number" id="costo_mercancia" name="costo_mercancia" value="0" step="any"><br><br>
+        <h4>A. Muestreo: Tus 5 productos más vendidos (mayor rotación)</h4>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio de Compra ($)</th>
+                    <th>Precio de Venta ($)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(1, 6) %}
+                <tr>
+                    <td><input type="text" name="com_prod_nombre" placeholder="Producto {{ i }}"></td>
+                    <td><input type="number" name="com_prod_compra" step="any" placeholder="0.00"></td>
+                    <td><input type="number" name="com_prod_venta" step="any" placeholder="0.00"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-        <label for="merma_comercio">Porcentaje de merma estimada ($):</label>
-        <input  type="number" id="gastos_comercio" name="gastos_comercio" step="any"><br><br>
+        <br>
 
-        <label for="gastos_de_comercio">Gastos operativos mensuales (renta, luz, sueldos) ($):</label>
-        <input type="number" id="gastos_comercio" name="gasto_comercio" step="any"><br><br>
+        <h4>B. Flujo de Caja Semanal y Merma</h4>
+        <p>Días que abre el negocio:</p>
+        <label><input type="checkbox" name="com_dias" value="L"> L</label>
+        <label><input type="checkbox" name="com_dias" value="M"> M</label>
+        <label><input type="checkbox" name="com_dias" value="X"> Mi</label>
+        <label><input type="checkbox" name="com_dias" value="J"> J</label>
+        <label><input type="checkbox" name="com_dias" value="V"> V</label>
+        <label><input type="checkbox" name="com_dias" value="S"> S</label>
+        <label><input type="checkbox" name="com_dias" value="D"> D</label>
+        <br><br>
+
+        <label for="com_dia_bueno">Venta total en un Día Bueno (lo que entra a caja) ($):</label>
+        <input type="number" id="com_dia_bueno" name="com_dia_bueno" step="any"><br><br>
+
+        <label for="com_dia_regular">Venta total en un Día Regular ($):</label>
+        <input type="number" id="com_dia_regular" name="com_dia_regular" step="any"><br><br>
+
+        <label for="com_dia_malo">Venta total en un Día Malo ($):</label>
+        <input type="number" id="com_dia_malo" name="com_dia_malo" step="any"><br><br>
+
+        <label for="com_merma">Porcentaje de merma estimada (%):</label>
+        <input type="number" id="com_merma" name="com_merma" value="0" step="any"><br><br>
+
+        <h4>C. Gastos Operativos (con frecuencia de pago)</h4>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Monto ($)</th>
+                    <th>Frecuencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set gastos_fijos = ["Renta", "Luz", "Agua", "Sueldos", "Comidas", "Transporte"] %}
+                {% for concepto in gastos_fijos %}
+                <tr>
+                    <td>
+                        {{ concepto }}
+                        <input type="hidden" name="com_gasto_nombre" value="{{ concepto }}">
+                    </td>
+                    <td><input type="number" name="com_gasto_monto" step="any" placeholder="0.00"></td>
+                    <td>
+                        <select name="com_gasto_frec">
+                            <option value="mensual">Mensual</option>
+                            <option value="quincenal">Quincenal</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="diario">Diario</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+
+                {% for j in range(1, 4) %}
+                <tr>
+                    <td><input type="text" name="com_gasto_nombre" placeholder="Otro gasto {{ j }}"></td>
+                    <td><input type="number" name="com_gasto_monto" step="any" placeholder="0.00"></td>
+                    <td>
+                        <select name="com_gasto_frec">
+                            <option value="mensual">Mensual</option>
+                            <option value="quincenal">Quincenal</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="diario">Diario</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4>D. Control de Surtido (Para validar flujo)</h4>
+        <label for="com_surtido_grande">Surtimiento grande (Central/Mayorista) ($):</label>
+        <input type="number" id="com_surtido_grande" name="com_surtido_grande" step="any">
+        <select name="com_surtido_grande_frec">
+            <option value="semanal">Semanal</option>
+            <option value="quincenal">Quincenal</option>
+            <option value="mensual">Mensual</option>
+        </select>
+        <br><br>
+
+        <label for="com_surtido_chico">Surtimiento chico (Preventistas/Diario) ($):</label>
+        <input type="number" id="com_surtido_chico" name="com_surtido_chico" step="any">
+        <select name="com_surtido_chico_frec">
+            <option value="diario">Diario</option>
+            <option value="semanal">Semanal</option>
+            <option value="quincenal">Quincenal</option>
+        </select>
+        <br><br>
     </div>
 
     <div id="form_servicio" style="display: none;">
-        <h3>Evaluacion de Servicios</h3>
-        <label for="ingresos_servicios">Ingresos mensuales por servicio ($):</label>
-        <input type="number" id="ingresos_servi" name="ingresos_servicios" step="any"><br><br>
+        <h3>Evaluación de Servicios</h3>
 
-        <label for="insumos_servicio">Porcentaje estimado de insumos/gas/consumibles ($):</label>
-        <input type="number" id="insumos_servicio" name="insumos_servicio" value="10" step="any"><br><br>
+        <h4>A. Servicios o Paquetes principales (Ticket promedio)</h4>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Servicio / Paquete</th>
+                    <th>Precio al Público ($)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(1, 6) %}
+                <tr>
+                    <td><input type="text" name="serv_nombre" placeholder="Servicio {{ i }}"></td>
+                    <td><input type="number" name="serv_precio" step="any" placeholder="0.00"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-        <label for="gastos_servicio">Gastos operativos mensuales (renta, luz, nomina) ($):</label>
-        <input type="number" id="gastos_servicio" name="gastos_servicio" step="any"><br><br>
+        <br>
+
+        <h4>B. Flujo de Caja Semanal e Insumos</h4>
+        <p>Días que abre el negocio:</p>
+        <label><input type="checkbox" name="serv_dias" value="L"> L</label>
+        <label><input type="checkbox" name="serv_dias" value="M"> M</label>
+        <label><input type="checkbox" name="serv_dias" value="X"> Mi</label>
+        <label><input type="checkbox" name="serv_dias" value="J"> J</label>
+        <label><input type="checkbox" name="serv_dias" value="V"> V</label>
+        <label><input type="checkbox" name="serv_dias" value="S"> S</label>
+        <label><input type="checkbox" name="serv_dias" value="D"> D</label>
+        <br><br>
+
+        <label for="serv_dia_bueno">Ingreso total en un Día Bueno (lo que entra a caja) ($):</label>
+        <input type="number" id="serv_dia_bueno" name="serv_dia_bueno" step="any"><br><br>
+
+        <label for="serv_dia_regular">Ingreso total en un Día Regular ($):</label>
+        <input type="number" id="serv_dia_regular" name="serv_dia_regular" step="any"><br><br>
+
+        <label for="serv_dia_malo">Ingreso total en un Día Malo ($):</label>
+        <input type="number" id="serv_dia_malo" name="serv_dia_malo" step="any"><br><br>
+
+        <label for="serv_surtido_frec">Surtido de insumos/consumibles (Opcional):</label>
+        <select id="serv_surtido_frec" name="serv_surtido_frec">
+            <option value="ninguno">No requiere surtido / Ninguno</option>
+            <option value="diario">Diario</option>
+            <option value="semanal">Semanal</option>
+            <option value="quincenal">Quincenal</option>
+            <option value="mensual">Mensual</option>
+        </select>
+        <input type="number" name="serv_surtido_monto" step="any" placeholder="Monto promedio ($)">
+        <br><br>
+
+        <h4>C. Gastos Operativos (con frecuencia de pago)</h4>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Monto ($)</th>
+                    <th>Frecuencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set gastos_serv = ["Renta", "Luz", "Agua", "Sueldos", "Comidas", "Transporte", "Mantenimiento"] %}
+                {% for concepto in gastos_serv %}
+                <tr>
+                    <td>
+                        {{ concepto }}
+                        <input type="hidden" name="serv_gasto_nombre" value="{{ concepto }}">
+                    </td>
+                    <td><input type="number" name="serv_gasto_monto" step="any" placeholder="0.00"></td>
+                    <td>
+                        <select name="serv_gasto_frec">
+                            <option value="mensual">Mensual</option>
+                            <option value="quincenal">Quincenal</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="diario">Diario</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+
+                {% for j in range(1, 4) %}
+                <tr>
+                    <td><input type="text" name="serv_gasto_nombre" placeholder="Otro gasto {{ j }}"></td>
+                    <td><input type="number" name="serv_gasto_monto" step="any" placeholder="0.00"></td>
+                    <td>
+                        <select name="serv_gasto_frec">
+                            <option value="mensual">Mensual</option>
+                            <option value="quincenal">Quincenal</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="diario">Diario</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4>D. Equipos o Herramientas en Pagos (Deuda activa)</h4>
+        <label for="serv_equipo_pago">Abono de equipo ($):</label>
+        <input type="number" id="serv_equipo_pago" name="serv_equipo_pago" step="any" placeholder="0.00">
+        <select name="serv_equipo_frec">
+            <option value="semanal">Semanal</option>
+            <option value="quincenal">Quincenal</option>
+            <option value="mensual">Mensual</option>
+        </select>
+        <br><br>
     </div>
 
     <div id="form_productor" style="display: none;">
-        <h3>Evaluacion de Productor</h3>
-        <label for="meses_ciclo">Duracion de ciclo productivo (en meses):</label>
-        <input type="number" id="meses_ciclo" name="meses_ciclo" min="1"><br><br>
+        <h3>Evaluación de Producción</h3>
 
-        <label for="ingreso_ciclo">Ingreso total esperado al final del ciclo ($):</label>
-        <input type="number" id="ingreso_ciclo" name="ingreso_ciclo" step="any"><br><br>
+        <h4>A. Costo de Materia Prima / Insumos por Lote o Ciclo</h4>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Materia Prima / Insumo</th>
+                    <th>Costo por Ciclo ($)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(1, 6) %}
+                <tr>
+                    <td><input type="text" name="prod_insumo_nombre" placeholder="Insumo {{ i }}"></td>
+                    <td><input type="number" name="prod_insumo_costo" step="any" placeholder="0.00"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-        <label for="costo_ciclo">Costo total de producción de ciclo (materia prima, alimentos, etc.) ($):</label>
-        <input type="number" id="costo_ciclo" name="costo_ciclo" step="any"><br><br>
+        <br>
 
-        <label for="gastos_productor">Gastos fijos mensuales (renta, mantenimiento, sueldos) ($):</label>
-        <input type="number" id="gastos_productor" name="gastos_productor" step="any"><br><br>
+        <h4>B. Tiempos de Ciclo, Ingreso por Lote y Temporadas</h4>
+        <label for="prod_meses_ciclo">Duración del ciclo productivo (en meses):</label>
+        <input type="number" id="prod_meses_ciclo" name="prod_meses_ciclo" min="0.5" step="any" placeholder="Ej. 3"><br><br>
+
+        <label for="prod_vol_alto">Ingreso bruto por entrega - Volumen Alto ($):</label>
+        <input type="number" id="prod_vol_alto" name="prod_vol_alto" step="any"><br><br>
+
+        <label for="prod_vol_medio">Ingreso bruto por entrega - Volumen Medio ($):</label>
+        <input type="number" id="prod_vol_medio" name="prod_vol_medio" step="any"><br><br>
+
+        <label for="prod_vol_bajo">Ingreso bruto por entrega - Volumen Bajo ($):</label>
+        <input type="number" id="prod_vol_bajo" name="prod_vol_bajo" step="any"><br><br>
+
+        <p>Demanda por temporada (Elige el nivel de cada mes):</p>
+        <table border="1">
+            <thead>
+                <tr>
+                    {% set meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"] %}
+                    {% for mes in meses %}
+                    <th>{{ mes }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    {% for mes in meses %}
+                    <td>
+                        <select name="prod_temp_{{ mes }}">
+                            <option value="media">Media</option>
+                            <option value="alta">Alta</option>
+                            <option value="poca">Poca</option>
+                        </select>
+                    </td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <h4>C. Gastos Fijos Operativos (con frecuencia de pago)</h4>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Concepto</th>
+                    <th>Monto ($)</th>
+                    <th>Frecuencia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set gastos_prod = ["Renta", "Luz", "Agua", "Sueldos / Jornales", "Comidas", "Transporte"] %}
+                {% for concepto in gastos_prod %}
+                <tr>
+                    <td>
+                        {{ concepto }}
+                        <input type="hidden" name="prod_gasto_nombre" value="{{ concepto }}">
+                    </td>
+                    <td><input type="number" name="prod_gasto_monto" step="any" placeholder="0.00"></td>
+                    <td>
+                        <select name="prod_gasto_frec">
+                            <option value="mensual">Mensual</option>
+                            <option value="quincenal">Quincenal</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="diario">Diario</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+
+                {% for j in range(1, 4) %}
+                <tr>
+                    <td><input type="text" name="prod_gasto_nombre" placeholder="Otro gasto {{ j }}"></td>
+                    <td><input type="number" name="prod_gasto_monto" step="any" placeholder="0.00"></td>
+                    <td>
+                        <select name="prod_gasto_frec">
+                            <option value="mensual">Mensual</option>
+                            <option value="quincenal">Quincenal</option>
+                            <option value="semanal">Semanal</option>
+                            <option value="diario">Diario</option>
+                        </select>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <br>
     </div>
 
     <button type="submit">Calcular Evaluacion</button>
