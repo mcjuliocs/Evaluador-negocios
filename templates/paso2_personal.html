@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>un Respiro - Cuéntanos de ti</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F7F6F0;
+            color: #2C3531;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #F7F6F0;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #4A6B5D;
+            text-decoration: none;
+        }
+        .logo span {
+            font-weight: 800;
+            color: #2E5A44;
+        }
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .contenedor {
+            max-width: 780px;
+            margin: 20px auto 60px auto;
+            background: #FFFFFF;
+            padding: 35px 40px;
+            border-radius: 16px;
+            border: 1px solid #DCDAD1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .etiqueta-paso {
+            display: inline-block;
+            background-color: #CBE7F5;
+            color: #2C3531;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        h1 {
+            margin: 5px 0 10px 0;
+            font-size: 1.8rem;
+            color: #2E5A44;
+        }
+        .subtitulo {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        h3 {
+            color: #4A6B5D;
+            border-bottom: 1.5px solid #EAE8E1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th {
+            text-align: left;
+            background-color: #F2F4F1;
+            padding: 10px;
+            font-size: 0.9rem;
+            color: #4A6B5D;
+        }
+        td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #EEE;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #DCDAD1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            background-color: #FAFAFA;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #68947E;
+            background-color: #FFFFFF;
+        }
+        .btn-calcular {
+            background-color: #68947E;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 30px;
+            transition: background 0.2s;
+        }
+        .btn-calcular:hover {
+            background-color: #527A66;
+        }
+        .modal-fondo {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-caja {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 14px;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .btn-cerrar {
+            margin-top: 15px;
+            background: #68947E;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">un <span>Respiro</span></a>
+        <nav>
+            <a href="/">Inicio</a>
+            <a onclick="abrirModal('modal-funciona')">¿Cómo Funciona?</a>
+            <a onclick="abrirModal('modal-contacto')">Contacto</a>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+        <span class="etiqueta-paso">Paso 2 de 2</span>
+        <h1>Cuéntanos de ti</h1>
+        <p class="subtitulo">Para saber cuánto dinero te queda realmente libre, contemplamos los gastos de tu hogar y compromisos actuales.</p>
+
+        <form action="/evaluar" method="POST">
+
+            <h3>Gastos de casa</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Monto ($)</th>
+                        <th>Frecuencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% set gastos_casa = ["Renta de casa", "Luz (CFE)", "Agua", "Gas", "Comida / Despensa", "TV de paga", "Internet / Celular", "Salidas / Recreación"] %}
+                    {% for concepto in gastos_casa %}
+                    <tr>
+                        <td>
+                            {{ concepto }}
+                            <input type="hidden" name="fam_gasto_nombre" value="{{ concepto }}">
+                        </td>
+                        <td><input type="number" name="fam_gasto_monto" step="any" placeholder="0.00"></td>
+                        <td>
+                            <select name="fam_gasto_frec">
+                                <option value="mensual">Mensual</option>
+                                <option value="bimestral" {% if concepto == "Luz (CFE)" %}selected{% endif %}>Bimestral</option>
+                                <option value="quincenal">Quincenal</option>
+                                <option value="semanal">Semanal</option>
+                                <option value="diario">Diario</option>
+                            </select>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                        <td><input type="text" name="fam_gasto_nombre" placeholder="Otro gasto familiar (escuela, medicinas...)"></td>
+                        <td><input type="number" name="fam_gasto_monto" step="any" placeholder="0.00"></td>
+                        <td>
+                            <select name="fam_gasto_frec">
+                                <option value="mensual">Mensual</option>
+                                <option value="bimestral">Bimestral</option>
+                                <option value="quincenal">Quincenal</option>
+                                <option value="semanal">Semanal</option>
+                                <option value="diario">Diario</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Pagos de créditos vigentes</h3>
+            <p style="font-size: 0.9rem; color: #666;">Si actualmente pagas préstamos, tarjetas, financieras o tandas, anótalo aquí (si no tienes, déjalo en 0).</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Institución / Tipo de deuda</th>
+                        <th>Abono ($)</th>
+                        <th>Frecuencia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in range(1, 4) %}
+                    <tr>
+                        <td><input type="text" name="deuda_nombre" placeholder="Ej. Compartamos, Banco, Tarjeta, Tanda..."></td>
+                        <td><input type="number" name="deuda_monto" step="any" placeholder="0.00"></td>
+                        <td>
+                            <select name="deuda_frec">
+                                <option value="semanal">Semanal</option>
+                                <option value="quincenal">Quincenal</option>
+                                <option value="mensual">Mensual</option>
+                            </select>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <button type="submit" class="btn-calcular">Calcular evaluación completa</button>
+        </form>
+    </div>
+
+    <div id="modal-funciona" class="modal-fondo" onclick="cerrarModal('modal-funciona')">
+        <div class="modal-caja" onclick="event.stopPropagation()">
+            <h3>¿Cómo funciona?</h3>
+            <p>Rellena tus gastos del hogar y pagos de deudas actuales. Esto nos ayuda a calcular tu capacidad real sin comprometer tu tranquilidad financiera.</p>
+            <button class="btn-cerrar" onclick="cerrarModal('modal-funciona')">¡Entendido!</button>
+        </div>
+    </div>
+
+    <div id="modal-contacto" class="modal-fondo" onclick="cerrarModal('modal-contacto')">
+        <div class="modal-caja" onclick="event.stopPropagation()">
+            <h3>Contáctanos</h3>
+            <p>¿Tienes dudas o comentarios sobre tu evaluación? Escríbenos directamente a nuestro correo:</p>
+            <p><a href="mailto:tu_correo@https://ejemplo.com" style="color: #2E5A44; font-weight: bold;">tu_correo@ejemplo.com</a></p>
+            <button class="btn-cerrar" onclick="cerrarModal('modal-contacto')">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function cerrarModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>

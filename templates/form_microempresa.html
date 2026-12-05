@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>un Respiro - Microempresa</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F7F6F0;
+            color: #2C3531;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #F7F6F0;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #4A6B5D;
+            text-decoration: none;
+        }
+        .logo span {
+            font-weight: 800;
+            color: #2E5A44;
+        }
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .contenedor {
+            max-width: 820px;
+            margin: 20px auto 60px auto;
+            background: #FFFFFF;
+            padding: 35px 40px;
+            border-radius: 16px;
+            border: 1px solid #DCDAD1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .etiqueta-nivel {
+            display: inline-block;
+            background-color: #CBE7F5;
+            color: #2C3531;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        h1 {
+            margin: 5px 0 25px 0;
+            font-size: 1.8rem;
+            color: #2E5A44;
+        }
+        h3 {
+            color: #4A6B5D;
+            border-bottom: 1.5px solid #EAE8E1;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+        h4 {
+            margin: 20px 0 10px 0;
+            color: #2C3531;
+        }
+        .campo-grupo {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #DCDAD1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            background-color: #FAFAFA;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #68947E;
+            background-color: #FFFFFF;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th {
+            text-align: left;
+            background-color: #F2F4F1;
+            padding: 10px;
+            font-size: 0.9rem;
+            color: #4A6B5D;
+        }
+        td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #EEE;
+        }
+        .btn-agregar {
+            margin-top: 10px;
+            background-color: #EAF3EE;
+            color: #2E5A44;
+            border: 1px dashed #68947E;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-agregar:hover {
+            background-color: #D7E8DF;
+        }
+        .btn-quitar {
+            background: #FDECEA;
+            color: #B71C1C;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .fila-doble {
+            display: flex;
+            gap: 15px;
+        }
+        .fila-doble > div {
+            flex: 1;
+        }
+        .seccion-patrimonio {
+            background-color: #F9FBF9;
+            border: 1px solid #DCE7E1;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        .btn-calcular {
+            background-color: #68947E;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 30px;
+            transition: background 0.2s;
+        }
+        .btn-calcular:hover {
+            background-color: #527A66;
+        }
+        .modal-fondo {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-caja {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 14px;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .btn-cerrar {
+            margin-top: 15px;
+            background: #68947E;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">un <span>Respiro</span></a>
+        <nav>
+            <a href="/">Inicio</a>
+            <a onclick="abrirModal('modal-funciona')">¿Cómo Funciona?</a>
+            <a onclick="abrirModal('modal-contacto')">Contacto</a>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+        <span class="etiqueta-nivel">📈 Etapa: Microempresa</span>
+        <h1>Evaluación Global de tu Empresa</h1>
+
+        <form action="/paso2" method="POST">
+            <input type="hidden" name="nivel_negocio" value="microempresa">
+            <input type="hidden" id="giro_seleccionado" name="giro_seleccionado" value="">
+
+            <div class="campo-grupo">
+                <label for="Nombre_de_Negocio">¿Cómo se llama tu empresa?</label>
+                <input type="text" id="Nombre_de_Negocio" name="Nombre_de_Negocio" placeholder="Ej. Distribuidora del Centro S.A." required>
+            </div>
+
+            <div class="campo-grupo">
+                <label for="Tipo_de_negocio">¿A qué giro pertenece?</label>
+                <select name="Tipo_de_negocio" id="Tipo_de_negocio" required>
+                    <option value="">-- Selecciona una opción --</option>
+                    {% for fila in negocios %}
+                        <option value="{{ fila['el negocio'] }}" data-giro="{{ fila['el giro'] }}">
+                            {{ fila['el negocio'] }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div id="form_comercio" style="display: none;">
+                <h3>Operación por Sucursal (Comercio)</h3>
+
+                <h4>Rendimiento por Sucursal / Punto de Venta (agrega las que tengas)</h4>
+                <table id="tabla_suc_comercio">
+                    <thead>
+                        <tr>
+                            <th>Nombre de la Sucursal</th>
+                            <th>Gasto Operativo Mensual ($)</th>
+                            <th>Ventas Mensuales ($)</th>
+                            <th style="width: 40px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" name="com_suc_nombre" placeholder="Ej. Matriz Centro"></td>
+                            <td><input type="number" name="com_suc_gasto" step="any" placeholder="0.00"></td>
+                            <td><input type="number" name="com_suc_venta" step="any" placeholder="0.00"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" class="btn-agregar" onclick="agregarSucursal('tabla_suc_comercio', 'com')">+ Agregar otra sucursal</button>
+
+                <h4>Costo de Mercancía / Surtido Global</h4>
+                <div class="campo-grupo">
+                    <label for="com_costo_mercancia_mes">¿Cuánto inviertes al mes en surtir mercancía para todas tus sucursales? ($):</label>
+                    <input type="number" id="com_costo_mercancia_mes" name="com_costo_mercancia_mes" step="any" placeholder="0.00">
+                </div>
+
+                <h4>Gastos Centrales / Corporativos (si no los incluiste arriba por sucursal)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Monto ($)</th>
+                            <th>Frecuencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set gastos_micro_com = ["Nómina administrativa / IMSS", "Bodega central / Rentas", "Luz (CFE) / Servicios", "Contador / Impuestos", "Logística / Transporte", "Otro gasto central"] %}
+                        {% for concepto in gastos_micro_com %}
+                        <tr>
+                            <td>
+                                {{ concepto }}
+                                <input type="hidden" name="com_gasto_nombre" value="{{ concepto }}">
+                            </td>
+                            <td><input type="number" name="com_gasto_monto" step="any" placeholder="0.00"></td>
+                            <td>
+                                <select name="com_gasto_frec">
+                                    <option value="mensual">Mensual</option>
+                                    <option value="bimestral" {% if concepto == "Luz (CFE) / Servicios" %}selected{% endif %}>Bimestral</option>
+                                    <option value="quincenal">Quincenal</option>
+                                    <option value="semanal">Semanal</option>
+                                </select>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="form_servicio" style="display: none;">
+                <h3>Operación por Sucursal (Servicios)</h3>
+
+                <h4>Rendimiento por Sucursal / Unidad (agrega las que tengas)</h4>
+                <table id="tabla_suc_servicio">
+                    <thead>
+                        <tr>
+                            <th>Nombre de la Sucursal</th>
+                            <th>Gasto Operativo Mensual ($)</th>
+                            <th>Ventas Mensuales ($)</th>
+                            <th style="width: 40px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" name="serv_suc_nombre" placeholder="Ej. Sucursal Norte"></td>
+                            <td><input type="number" name="serv_suc_gasto" step="any" placeholder="0.00"></td>
+                            <td><input type="number" name="serv_suc_venta" step="any" placeholder="0.00"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" class="btn-agregar" onclick="agregarSucursal('tabla_suc_servicio', 'serv')">+ Agregar otra sucursal</button>
+
+                <h4>Insumos / Materiales Globales (Opcional)</h4>
+                <div class="campo-grupo">
+                    <label for="serv_costo_insumos_mes">¿Cuánto gastas al mes en insumos o consumibles para dar los servicios? ($):</label>
+                    <input type="number" id="serv_costo_insumos_mes" name="serv_costo_insumos_mes" step="any" placeholder="0.00">
+                </div>
+
+                <h4>Gastos Centrales / Corporativos</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Monto ($)</th>
+                            <th>Frecuencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set gastos_micro_serv = ["Nómina administrativa / IMSS", "Rentas centrales", "Luz (CFE) / Servicios", "Contador / Impuestos", "Mantenimiento / Flotilla", "Otro gasto central"] %}
+                        {% for concepto in gastos_micro_serv %}
+                        <tr>
+                            <td>
+                                {{ concepto }}
+                                <input type="hidden" name="serv_gasto_nombre" value="{{ concepto }}">
+                            </td>
+                            <td><input type="number" name="serv_gasto_monto" step="any" placeholder="0.00"></td>
+                            <td>
+                                <select name="serv_gasto_frec">
+                                    <option value="mensual">Mensual</option>
+                                    <option value="bimestral" {% if concepto == "Luz (CFE) / Servicios" %}selected{% endif %}>Bimestral</option>
+                                    <option value="quincenal">Quincenal</option>
+                                    <option value="semanal">Semanal</option>
+                                </select>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="form_productor" style="display: none;">
+                <h3>Operación por Planta o Sucursal (Producción)</h3>
+
+                <h4>Rendimiento por Planta / Punto de Venta (agrega los que tengas)</h4>
+                <table id="tabla_suc_produccion">
+                    <thead>
+                        <tr>
+                            <th>Nombre de Planta / Sucursal</th>
+                            <th>Gasto Operativo Mensual ($)</th>
+                            <th>Ventas Mensuales ($)</th>
+                            <th style="width: 40px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="text" name="prod_suc_nombre" placeholder="Ej. Planta Principal"></td>
+                            <td><input type="number" name="prod_suc_gasto" step="any" placeholder="0.00"></td>
+                            <td><input type="number" name="prod_suc_venta" step="any" placeholder="0.00"></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" class="btn-agregar" onclick="agregarSucursal('tabla_suc_produccion', 'prod')">+ Agregar otra planta / sucursal</button>
+
+                <h4>Materia Prima Global</h4>
+                <div class="campo-grupo">
+                    <label for="prod_materia_prima_mes">¿Cuánto inviertes al mes en materia prima e insumos de producción? ($):</label>
+                    <input type="number" id="prod_materia_prima_mes" name="prod_materia_prima_mes" step="any" placeholder="0.00">
+                </div>
+
+                <h4>Gastos Centrales / Corporativos</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Monto ($)</th>
+                            <th>Frecuencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set gastos_micro_prod = ["Nómina administrativa / IMSS", "Rentas / Bodegas", "Luz (CFE) / Combustibles", "Contador / Impuestos", "Logística / Distribución", "Otro gasto central"] %}
+                        {% for concepto in gastos_micro_prod %}
+                        <tr>
+                            <td>
+                                {{ concepto }}
+                                <input type="hidden" name="prod_gasto_nombre" value="{{ concepto }}">
+                            </td>
+                            <td><input type="number" name="prod_gasto_monto" step="any" placeholder="0.00"></td>
+                            <td>
+                                <select name="prod_gasto_frec">
+                                    <option value="mensual">Mensual</option>
+                                    <option value="bimestral" {% if concepto == "Luz (CFE) / Combustibles" %}selected{% endif %}>Bimestral</option>
+                                    <option value="quincenal">Quincenal</option>
+                                    <option value="semanal">Semanal</option>
+                                </select>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="seccion_patrimonio" class="seccion-patrimonio" style="display: none;">
+                <h3 style="margin-top: 0;">Activos Globales, Cartera y Proveedores</h3>
+                <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">Datos consolidados de toda la empresa.</p>
+
+                <div class="fila-doble campo-grupo">
+                    <div>
+                        <label for="valor_equipo">Valor estimado de Maquinaria / Equipo / Flotilla ($):</label>
+                        <input type="number" id="valor_equipo" name="valor_equipo" step="any" placeholder="0.00">
+                    </div>
+                    <div>
+                        <label for="valor_inventario">Valor estimado de Inventario Global ($):</label>
+                        <input type="number" id="valor_inventario" name="valor_inventario" step="any" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="fila-doble campo-grupo" style="margin-bottom: 0;">
+                    <div>
+                        <label for="cuentas_por_cobrar">Cuentas por cobrar a clientes ($):</label>
+                        <input type="number" id="cuentas_por_cobrar" name="cuentas_por_cobrar" step="any" placeholder="0.00">
+                    </div>
+                    <div>
+                        <label for="pago_proveedores_mes">Abono mensual a créditos con proveedores ($):</label>
+                        <input type="number" id="pago_proveedores_mes" name="pago_proveedores_mes" step="any" placeholder="0.00">
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-calcular">Siguiente paso</button>
+        </form>
+    </div>
+
+    <div id="modal-funciona" class="modal-fondo" onclick="cerrarModal('modal-funciona')">
+        <div class="modal-caja" onclick="event.stopPropagation()">
+            <h3>¿Cómo funciona?</h3>
+            <p>Rellena los datos consolidados de tus sucursales y operación central. Entre más reales sean tus cifras, más preciso será el diagnóstico.</p>
+            <button class="btn-cerrar" onclick="cerrarModal('modal-funciona')">¡Entendido!</button>
+        </div>
+    </div>
+
+    <div id="modal-contacto" class="modal-fondo" onclick="cerrarModal('modal-contacto')">
+        <div class="modal-caja" onclick="event.stopPropagation()">
+            <h3>Contáctanos</h3>
+            <p>¿Tienes dudas o comentarios sobre tu evaluación? Escríbenos directamente a nuestro correo:</p>
+            <p><a href="mailto:tu_correo@https://ejemplo.com" style="color: #2E5A44; font-weight: bold;">tu_correo@ejemplo.com</a></p>
+            <button class="btn-cerrar" onclick="cerrarModal('modal-contacto')">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function cerrarModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function agregarSucursal(idTabla, prefijo) {
+            const tbody = document.getElementById(idTabla).querySelector('tbody');
+            const tr = document.createElement('tr');
+            
+            const tdNombre = document.createElement('td');
+            tdNombre.innerHTML = `<input type="text" name="${prefijo}_suc_nombre" placeholder="Otra sucursal">`;
+            
+            const tdGasto = document.createElement('td');
+            tdGasto.innerHTML = `<input type="number" name="${prefijo}_suc_gasto" step="any" placeholder="0.00">`;
+            
+            const tdVenta = document.createElement('td');
+            tdVenta.innerHTML = `<input type="number" name="${prefijo}_suc_venta" step="any" placeholder="0.00">`;
+            
+            const tdBoton = document.createElement('td');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn-quitar';
+            btn.textContent = 'X';
+            btn.onclick = function() { tr.remove(); };
+            tdBoton.appendChild(btn);
+
+            tr.appendChild(tdNombre);
+            tr.appendChild(tdGasto);
+            tr.appendChild(tdVenta);
+            tr.appendChild(tdBoton);
+            tbody.appendChild(tr);
+        }
+
+        const selectorNegocio = document.getElementById("Tipo_de_negocio");
+        const divComercio = document.getElementById("form_comercio");
+        const divServicio = document.getElementById("form_servicio");
+        const divProductor = document.getElementById("form_productor");
+        const divPatrimonio = document.getElementById("seccion_patrimonio");
+
+        selectorNegocio.addEventListener("change", function() {
+            divComercio.style.display = "none";
+            divServicio.style.display = "none";
+            divProductor.style.display = "none";
+            divPatrimonio.style.display = "none";
+
+            const opcionSeleccionada = this.options[this.selectedIndex];
+            const giro = (opcionSeleccionada.dataset.giro || "").trim().toLowerCase();
+            document.getElementById("giro_seleccionado").value = giro;
+
+            if (giro === "comercio") {
+                divComercio.style.display = "block";
+                divPatrimonio.style.display = "block";
+            } else if (giro === "servicio") {
+                divServicio.style.display = "block";
+                divPatrimonio.style.display = "block";
+            } else if (giro === "produccion" || giro === "productor") {
+                divProductor.style.display = "block";
+                divPatrimonio.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+</html>

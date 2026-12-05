@@ -3,395 +3,215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluacion de Credito</title>
+    <title>un Respiro - Evaluación Financiera</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F7F6F0;
+            color: #2C3531;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #4A6B5D;
+            text-decoration: none;
+        }
+        .logo span {
+            font-weight: 800;
+            color: #2E5A44;
+        }
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        nav a.activo {
+            border-bottom: 2px solid #5F8D75;
+            padding-bottom: 4px;
+            color: #2C3531;
+            font-weight: 600;
+        }
+        .contenedor {
+            max-width: 850px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+        h1 {
+            font-size: 2.3rem;
+            line-height: 1.3;
+            font-weight: 600;
+            margin-bottom: 45px;
+        }
+        h1 span {
+            color: #5F8D75;
+        }
+        .tarjetas {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .tarjeta {
+            background: #FFFFFF;
+            border: 1.5px solid #DCDAD1;
+            border-radius: 14px;
+            width: 220px;
+            padding: 25px 15px;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+        .tarjeta:hover {
+            transform: translateY(-4px);
+            background-color: #CBE7F5;
+            border-color: #7BB7D6;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+        }
+        .numero {
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .icono {
+            font-size: 2.5rem;
+            margin: 10px 0;
+        }
+        .titulo-tarjeta {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #2C3531;
+        }
+        .btn-empezar {
+            background-color: #68947E;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-empezar:hover {
+            background-color: #527A66;
+        }
+        .modal-fondo {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-caja {
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 14px;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .modal-caja h3 {
+            margin-top: 0;
+            color: #2E5A44;
+        }
+        .btn-cerrar {
+            margin-top: 15px;
+            background: #68947E;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-  <h1> Evaluacion de credito </h1>
-  <hr>
 
-<form action="/evaluar" method="POST">
+    <header>
+        <a href="/" class="logo">un <span>Respiro</span></a>
+        <nav>
+            <a href="/" class="activo">Inicio</a>
+            <a onclick="abrirModal('modal-funciona')">¿Cómo Funciona?</a>
+            <a onclick="abrirModal('modal-contacto')">Contacto</a>
+        </nav>
+    </header>
 
-    <label for="Nombre_de_Cliente">Nombre de Cliente</label>
-    <input type="text" id="Nombre_de_Cliente" name="Nombre_de_Cliente" placeholder="Nombre de Cliente" />
-    <label for="Nombre_de_Negocio">Nombre de Negocio</label>
-    <input type="text" id="Nombre_de_Negocio" name="Nombre_de_Negocio" placeholder="Nombre de Negocio"/>  
+    <div class="contenedor">
+        <h1>Tómate un <span>Respiro</span>.<br>Entiende el dinero de tu negocio en<br>3 minutos, sin complicaciones.</h1>
 
-    <label for="Tipo_de_negocio">Tipo de negocio</label>
-    <select name="Tipo_de_negocio" id="Tipo_de_negocio">
-        <option value=""></option>
-        {% for fila in negocios %}
-            <option value="{{ fila['el negocio'] }}" data-giro="{{ fila['el giro'] }}">
-            {{ fila['el negocio'] }}
-            </option>
-        {% endfor %}
-    </select>
-    
-    <input type="hidden" id="giro_seleccionado" name="giro_seleccionado" value="">
+        <div class="tarjetas" id="seccion-tarjetas">
+            <a href="/evaluacion/nuevo" class="tarjeta">
+                <span class="numero">1.</span>
+                <div class="icono">🌱</div>
+                <div class="titulo-tarjeta">Nuevo negocio</div>
+            </a>
 
-    <br><br>
+            <a href="/evaluacion/establecido" class="tarjeta">
+                <span class="numero">2.</span>
+                <div class="icono">🏪</div>
+                <div class="titulo-tarjeta">Local establecido</div>
+            </a>
 
-    <div id="form_comercio" style="display: none;">
-        <h3>Evaluación de Comercio</h3>
+            <a href="/evaluacion/microempresa" class="tarjeta">
+                <span class="numero">3.</span>
+                <div class="icono">📈</div>
+                <div class="titulo-tarjeta">Microempresa</div>
+            </a>
+        </div>
 
-        <h4>A. Muestreo: Tus 5 productos más vendidos (mayor rotación)</h4>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Producto</th>
-                    <th>Precio de Compra ($)</th>
-                    <th>Precio de Venta ($)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for i in range(1, 6) %}
-                <tr>
-                    <td><input type="text" name="com_prod_nombre" placeholder="Producto {{ i }}"></td>
-                    <td><input type="number" name="com_prod_compra" step="any" placeholder="0.00"></td>
-                    <td><input type="number" name="com_prod_venta" step="any" placeholder="0.00"></td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        <br>
-
-        <h4>B. Flujo de Caja Semanal y Merma</h4>
-        <p>Días que abre el negocio:</p>
-        <label><input type="checkbox" name="com_dias" value="L"> L</label>
-        <label><input type="checkbox" name="com_dias" value="M"> M</label>
-        <label><input type="checkbox" name="com_dias" value="X"> Mi</label>
-        <label><input type="checkbox" name="com_dias" value="J"> J</label>
-        <label><input type="checkbox" name="com_dias" value="V"> V</label>
-        <label><input type="checkbox" name="com_dias" value="S"> S</label>
-        <label><input type="checkbox" name="com_dias" value="D"> D</label>
-        <br><br>
-
-        <label for="com_dia_bueno">Venta total en un Día Bueno (lo que entra a caja) ($):</label>
-        <input type="number" id="com_dia_bueno" name="com_dia_bueno" step="any"><br><br>
-
-        <label for="com_dia_regular">Venta total en un Día Regular ($):</label>
-        <input type="number" id="com_dia_regular" name="com_dia_regular" step="any"><br><br>
-
-        <label for="com_dia_malo">Venta total en un Día Malo ($):</label>
-        <input type="number" id="com_dia_malo" name="com_dia_malo" step="any"><br><br>
-
-        <label for="com_merma">Porcentaje de merma estimada (%):</label>
-        <input type="number" id="com_merma" name="com_merma" value="0" step="any"><br><br>
-
-        <h4>C. Gastos Operativos (con frecuencia de pago)</h4>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Concepto</th>
-                    <th>Monto ($)</th>
-                    <th>Frecuencia</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% set gastos_fijos = ["Renta", "Luz", "Agua", "Sueldos", "Comidas", "Transporte"] %}
-                {% for concepto in gastos_fijos %}
-                <tr>
-                    <td>
-                        {{ concepto }}
-                        <input type="hidden" name="com_gasto_nombre" value="{{ concepto }}">
-                    </td>
-                    <td><input type="number" name="com_gasto_monto" step="any" placeholder="0.00"></td>
-                    <td>
-                        <select name="com_gasto_frec">
-                            <option value="mensual">Mensual</option>
-                            <option value="quincenal">Quincenal</option>
-                            <option value="semanal">Semanal</option>
-                            <option value="diario">Diario</option>
-                        </select>
-                    </td>
-                </tr>
-                {% endfor %}
-
-                {% for j in range(1, 4) %}
-                <tr>
-                    <td><input type="text" name="com_gasto_nombre" placeholder="Otro gasto {{ j }}"></td>
-                    <td><input type="number" name="com_gasto_monto" step="any" placeholder="0.00"></td>
-                    <td>
-                        <select name="com_gasto_frec">
-                            <option value="mensual">Mensual</option>
-                            <option value="quincenal">Quincenal</option>
-                            <option value="semanal">Semanal</option>
-                            <option value="diario">Diario</option>
-                        </select>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        <h4>D. Control de Surtido (Para validar flujo)</h4>
-        <label for="com_surtido_grande">Surtimiento grande (Central/Mayorista) ($):</label>
-        <input type="number" id="com_surtido_grande" name="com_surtido_grande" step="any">
-        <select name="com_surtido_grande_frec">
-            <option value="semanal">Semanal</option>
-            <option value="quincenal">Quincenal</option>
-            <option value="mensual">Mensual</option>
-        </select>
-        <br><br>
-
-        <label for="com_surtido_chico">Surtimiento chico (Preventistas/Diario) ($):</label>
-        <input type="number" id="com_surtido_chico" name="com_surtido_chico" step="any">
-        <select name="com_surtido_chico_frec">
-            <option value="diario">Diario</option>
-            <option value="semanal">Semanal</option>
-            <option value="quincenal">Quincenal</option>
-        </select>
-        <br><br>
+        <button type="button" class="btn-empezar" onclick="abrirModal('modal-elegir')">Empezar ahora</button>
     </div>
 
-    <div id="form_servicio" style="display: none;">
-        <h3>Evaluación de Servicios</h3>
-
-        <h4>A. Servicios o Paquetes principales (Ticket promedio)</h4>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Servicio / Paquete</th>
-                    <th>Precio al Público ($)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for i in range(1, 6) %}
-                <tr>
-                    <td><input type="text" name="serv_nombre" placeholder="Servicio {{ i }}"></td>
-                    <td><input type="number" name="serv_precio" step="any" placeholder="0.00"></td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        <br>
-
-        <h4>B. Flujo de Caja Semanal e Insumos</h4>
-        <p>Días que abre el negocio:</p>
-        <label><input type="checkbox" name="serv_dias" value="L"> L</label>
-        <label><input type="checkbox" name="serv_dias" value="M"> M</label>
-        <label><input type="checkbox" name="serv_dias" value="X"> Mi</label>
-        <label><input type="checkbox" name="serv_dias" value="J"> J</label>
-        <label><input type="checkbox" name="serv_dias" value="V"> V</label>
-        <label><input type="checkbox" name="serv_dias" value="S"> S</label>
-        <label><input type="checkbox" name="serv_dias" value="D"> D</label>
-        <br><br>
-
-        <label for="serv_dia_bueno">Ingreso total en un Día Bueno (lo que entra a caja) ($):</label>
-        <input type="number" id="serv_dia_bueno" name="serv_dia_bueno" step="any"><br><br>
-
-        <label for="serv_dia_regular">Ingreso total en un Día Regular ($):</label>
-        <input type="number" id="serv_dia_regular" name="serv_dia_regular" step="any"><br><br>
-
-        <label for="serv_dia_malo">Ingreso total en un Día Malo ($):</label>
-        <input type="number" id="serv_dia_malo" name="serv_dia_malo" step="any"><br><br>
-
-        <label for="serv_surtido_frec">Surtido de insumos/consumibles (Opcional):</label>
-        <select id="serv_surtido_frec" name="serv_surtido_frec">
-            <option value="ninguno">No requiere surtido / Ninguno</option>
-            <option value="diario">Diario</option>
-            <option value="semanal">Semanal</option>
-            <option value="quincenal">Quincenal</option>
-            <option value="mensual">Mensual</option>
-        </select>
-        <input type="number" name="serv_surtido_monto" step="any" placeholder="Monto promedio ($)">
-        <br><br>
-
-        <h4>C. Gastos Operativos (con frecuencia de pago)</h4>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Concepto</th>
-                    <th>Monto ($)</th>
-                    <th>Frecuencia</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% set gastos_serv = ["Renta", "Luz", "Agua", "Sueldos", "Comidas", "Transporte", "Mantenimiento"] %}
-                {% for concepto in gastos_serv %}
-                <tr>
-                    <td>
-                        {{ concepto }}
-                        <input type="hidden" name="serv_gasto_nombre" value="{{ concepto }}">
-                    </td>
-                    <td><input type="number" name="serv_gasto_monto" step="any" placeholder="0.00"></td>
-                    <td>
-                        <select name="serv_gasto_frec">
-                            <option value="mensual">Mensual</option>
-                            <option value="quincenal">Quincenal</option>
-                            <option value="semanal">Semanal</option>
-                            <option value="diario">Diario</option>
-                        </select>
-                    </td>
-                </tr>
-                {% endfor %}
-
-                {% for j in range(1, 4) %}
-                <tr>
-                    <td><input type="text" name="serv_gasto_nombre" placeholder="Otro gasto {{ j }}"></td>
-                    <td><input type="number" name="serv_gasto_monto" step="any" placeholder="0.00"></td>
-                    <td>
-                        <select name="serv_gasto_frec">
-                            <option value="mensual">Mensual</option>
-                            <option value="quincenal">Quincenal</option>
-                            <option value="semanal">Semanal</option>
-                            <option value="diario">Diario</option>
-                        </select>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        <h4>D. Equipos o Herramientas en Pagos (Deuda activa)</h4>
-        <label for="serv_equipo_pago">Abono de equipo ($):</label>
-        <input type="number" id="serv_equipo_pago" name="serv_equipo_pago" step="any" placeholder="0.00">
-        <select name="serv_equipo_frec">
-            <option value="semanal">Semanal</option>
-            <option value="quincenal">Quincenal</option>
-            <option value="mensual">Mensual</option>
-        </select>
-        <br><br>
+    <div id="modal-funciona" class="modal-fondo" onclick="cerrarModal('modal-funciona')">
+        <div class="modal-caja" onclick="event.stopPropagation()">
+            <h3>¿Cómo funciona un Respiro?</h3>
+            <p>Es un evaluador de negocios diseñado para mostrarte una forma clara y real el estado actual de tu negocio.</p>
+            <button class="btn-cerrar" onclick="cerrarModal('modal-funciona')">Entendido</button>
+        </div>
     </div>
 
-    <div id="form_productor" style="display: none;">
-        <h3>Evaluación de Producción</h3>
-
-        <h4>A. Costo de Materia Prima / Insumos por Lote o Ciclo</h4>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Materia Prima / Insumo</th>
-                    <th>Costo por Ciclo ($)</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for i in range(1, 6) %}
-                <tr>
-                    <td><input type="text" name="prod_insumo_nombre" placeholder="Insumo {{ i }}"></td>
-                    <td><input type="number" name="prod_insumo_costo" step="any" placeholder="0.00"></td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-
-        <br>
-
-        <h4>B. Tiempos de Ciclo, Ingreso por Lote y Temporadas</h4>
-        <label for="prod_meses_ciclo">Duración del ciclo productivo (en meses):</label>
-        <input type="number" id="prod_meses_ciclo" name="prod_meses_ciclo" min="0.5" step="any" placeholder="Ej. 3"><br><br>
-
-        <label for="prod_vol_alto">Ingreso bruto por entrega - Volumen Alto ($):</label>
-        <input type="number" id="prod_vol_alto" name="prod_vol_alto" step="any"><br><br>
-
-        <label for="prod_vol_medio">Ingreso bruto por entrega - Volumen Medio ($):</label>
-        <input type="number" id="prod_vol_medio" name="prod_vol_medio" step="any"><br><br>
-
-        <label for="prod_vol_bajo">Ingreso bruto por entrega - Volumen Bajo ($):</label>
-        <input type="number" id="prod_vol_bajo" name="prod_vol_bajo" step="any"><br><br>
-
-        <p>Demanda por temporada (Elige el nivel de cada mes):</p>
-        <table border="1">
-            <thead>
-                <tr>
-                    {% set meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"] %}
-                    {% for mes in meses %}
-                    <th>{{ mes }}</th>
-                    {% endfor %}
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    {% for mes in meses %}
-                    <td>
-                        <select name="prod_temp_{{ mes }}">
-                            <option value="media">Media</option>
-                            <option value="alta">Alta</option>
-                            <option value="poca">Poca</option>
-                        </select>
-                    </td>
-                    {% endfor %}
-                </tr>
-            </tbody>
-        </table>
-
-        <br>
-
-        <h4>C. Gastos Fijos Operativos (con frecuencia de pago)</h4>
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Concepto</th>
-                    <th>Monto ($)</th>
-                    <th>Frecuencia</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% set gastos_prod = ["Renta", "Luz", "Agua", "Sueldos / Jornales", "Comidas", "Transporte"] %}
-                {% for concepto in gastos_prod %}
-                <tr>
-                    <td>
-                        {{ concepto }}
-                        <input type="hidden" name="prod_gasto_nombre" value="{{ concepto }}">
-                    </td>
-                    <td><input type="number" name="prod_gasto_monto" step="any" placeholder="0.00"></td>
-                    <td>
-                        <select name="prod_gasto_frec">
-                            <option value="mensual">Mensual</option>
-                            <option value="quincenal">Quincenal</option>
-                            <option value="semanal">Semanal</option>
-                            <option value="diario">Diario</option>
-                        </select>
-                    </td>
-                </tr>
-                {% endfor %}
-
-                {% for j in range(1, 4) %}
-                <tr>
-                    <td><input type="text" name="prod_gasto_nombre" placeholder="Otro gasto {{ j }}"></td>
-                    <td><input type="number" name="prod_gasto_monto" step="any" placeholder="0.00"></td>
-                    <td>
-                        <select name="prod_gasto_frec">
-                            <option value="mensual">Mensual</option>
-                            <option value="quincenal">Quincenal</option>
-                            <option value="semanal">Semanal</option>
-                            <option value="diario">Diario</option>
-                        </select>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        <br>
+    <div id="modal-contacto" class="modal-fondo" onclick="cerrarModal('modal-contacto')">
+        <div class="modal-caja" onclick="event.stopPropagation()">
+            <h3>Contáctanos</h3>
+            <p>¿Tienes dudas o comentarios sobre tu evaluación? Escríbenos directamente a nuestro correo:</p>
+            <p><a href="mcjuliocs@gmail.com" style="color: #2E5A44; font-weight: bold;">mcjulics@gmail.com</a></p>
+            <button class="btn-cerrar" onclick="cerrarModal('modal-contacto')">Cerrar</button>
+        </div>
     </div>
 
-    <button type="submit">Calcular Evaluacion</button>
-</form>
+    <div id="modal-elegir" class="modal-fondo" onclick="cerrarModal('modal-elegir')">
+        <div class="modal-caja" onclick="event.stopPropagation()">
+            <h3>Elige la etapa de tu negocio</h3>
+            <p>Haz clic directamente en una de las 3 tarjetas de arriba (<strong>Nuevo negocio</strong>, <strong>Local establecido</strong> o <strong>Microempresa</strong>) para abrir el cuestionario ideal para ti.</p>
+            <button class="btn-cerrar" onclick="cerrarModal('modal-elegir')">¡Listo!</button>
+        </div>
+    </div>
 
-<script>
-    const selectorNegocio = document.getElementById("Tipo_de_negocio");
-    const divComercio = document.getElementById("form_comercio");
-    const divServicio = document.getElementById("form_servicio");
-    const divProductor = document.getElementById("form_productor");
-
-    selectorNegocio.addEventListener("change", function() {
-        divComercio.style.display = "none";
-        divServicio.style.display = "none";
-        divProductor.style.display = "none";
-
-        const opcionSeleccionada = this.options[this.selectedIndex];
-        const giro = opcionSeleccionada.dataset.giro;
-        document.getElementById("giro_seleccionado").value = giro || "";
-
-        if (giro === "comercio"){
-            divComercio.style.display = "block";
-        } else if (giro === "servicio"){
-            divServicio.style.display = "block";
-        } else if (giro === "productor"){
-            divProductor.style.display = "block";
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).style.display = 'flex';
         }
-    });
-</script>
+        function cerrarModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+    </script>
+
 </body>
 </html>
