@@ -229,9 +229,6 @@ def evaluar():
             gastos_centrales = sum(convertir_a_mensual(m, f) for m, f in zip(montos_g, frecs_g))
             gastos_negocio_mes = sum(gastos_suc) + gastos_centrales
 
-    # =========================================================================
-    # PATRIMONIO Y PASO 2 (GASTOS FAMILIARES Y DEUDAS)
-    # =========================================================================
     valor_equipo = a_float(p1.get("valor_equipo"))
     valor_inventario = a_float(p1.get("valor_inventario"))
     cuentas_cobrar = a_float(p1.get("cuentas_por_cobrar"))
@@ -253,9 +250,6 @@ def evaluar():
     elif flujo_libre_real < 0:
         alertas.append(f"El negocio es rentable (${utilidad_negocio:,.2f}/mes), pero tus gastos familiares y deudas actuales superan esa ganancia por ${abs(flujo_libre_real):,.2f}/mes.")
 
-    # =========================================================================
-    # GRÁFICA FINANCIERA CON PLOTLY
-    # =========================================================================
     df_grafica = pd.DataFrame({
         "Concepto": [
             "1. Ingresos Brutos",
@@ -308,4 +302,4 @@ def evaluar():
     return render_template("resultado.html", datos=datos_resultado, grafica_html=grafica_html)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
