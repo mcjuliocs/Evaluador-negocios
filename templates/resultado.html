@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>un Respiro - Diagnóstico Financiero</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F7F6F0;
+            color: #2C3531;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #F7F6F0;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #4A6B5D;
+            text-decoration: none;
+        }
+        .logo span {
+            font-weight: 800;
+            color: #2E5A44;
+        }
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .contenedor {
+            max-width: 900px;
+            margin: 20px auto 60px auto;
+            background: #FFFFFF;
+            padding: 35px 40px;
+            border-radius: 16px;
+            border: 1px solid #DCDAD1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .encabezado-reporte {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1.5px solid #EAE8E1;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+        .badges span {
+            display: inline-block;
+            background-color: #CBE7F5;
+            color: #2C3531;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+        h1 {
+            margin: 10px 0 5px 0;
+            font-size: 1.9rem;
+            color: #2E5A44;
+        }
+        .subtitulo {
+            color: #666;
+            margin: 0;
+        }
+        .btn-imprimir {
+            background-color: #EAF3EE;
+            color: #2E5A44;
+            border: 1px solid #68947E;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .alerta-caja {
+            background-color: #FFF4E5;
+            border-left: 5px solid #E0A96D;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #664D03;
+        }
+        .alerta-caja strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .grid-metricas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        .tarjeta-kpi {
+            background: #FAFAFA;
+            border: 1px solid #E5E3DC;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .tarjeta-kpi.destacada {
+            background-color: #EAF3EE;
+            border-color: #68947E;
+        }
+        .tarjeta-kpi.negativa {
+            background-color: #FDECEA;
+            border-color: #E57373;
+        }
+        .kpi-titulo {
+            font-size: 0.85rem;
+            color: #555;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .kpi-valor {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #2C3531;
+        }
+        .tarjeta-kpi.negativa .kpi-valor {
+            color: #B71C1C;
+        }
+        .tabla-resumen {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .tabla-resumen td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #EEE;
+            font-size: 0.98rem;
+        }
+        .tabla-resumen td.monto {
+            text-align: right;
+            font-weight: 600;
+        }
+        .fila-total td {
+            border-top: 2px solid #2E5A44;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #2E5A44;
+        }
+        .caja-grafica {
+            margin: 30px 0;
+            padding: 15px;
+            border: 1px solid #EAE8E1;
+            border-radius: 12px;
+            background: #FFFFFF;
+        }
+        .patrimonio-box {
+            background: #F2F7FA;
+            border: 1px solid #CBE7F5;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        .btn-volver {
+            display: inline-block;
+            background-color: #68947E;
+            color: white;
+            text-decoration: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 25px;
+        }
+        @media print {
+            header, .btn-imprimir, .btn-volver { display: none; }
+            body { background: white; }
+            .contenedor { border: none; box-shadow: none; margin: 0; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="/" class="logo">un <span>Respiro</span></a>
+        <nav>
+            <a href="/">Nueva evaluación</a>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+        <div class="encabezado-reporte">
+            <div>
+                <div class="badges">
+                    <span>Etapa: {{ datos.nivel }}</span>
+                    <span>Giro: {{ datos.giro }}</span>
+                </div>
+                <h1>{{ datos.negocio }}</h1>
+                <p class="subtitulo">Actividad: {{ datos.tipo_negocio }}</p>
+            </div>
+            <button type="button" class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+        </div>
+
+        {% if datos.alertas %}
+        <div class="alerta-caja">
+            <strong>⚠️ Puntos de atención detectados:</strong>
+            <ul style="margin: 5px 0 0 18px; padding: 0;">
+                {% for alerta in datos.alertas %}
+                <li>{{ alerta }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="grid-metricas">
+            <div class="tarjeta-kpi">
+                <div class="kpi-titulo">Ventas Mensuales Est.</div>
+                <div class="kpi-valor">${{ "{:,.2f}".format(datos.ingresos_mes) }}</div>
+            </div>
+            <div class="tarjeta-kpi">
+                <div class="kpi-titulo">Utilidad del Negocio</div>
+                <div class="kpi-valor">${{ "{:,.2f}".format(datos.utilidad_negocio) }}</div>
+            </div>
+            <div class="tarjeta-kpi {% if datos.flujo_libre_real >= 0 %}destacada{% else %}negativa{% endif %}">
+                <div class="kpi-titulo">Flujo Libre Real (Capacidad)</div>
+                <div class="kpi-valor">${{ "{:,.2f}".format(datos.flujo_libre_real) }}</div>
+            </div>
+        </div>
+
+        <div class="caja-grafica">
+            {{ grafica_html | safe }}
+        </div>
+
+        <h3>Desglose Mensual Consolidado</h3>
+        <table class="tabla-resumen">
+            <tr>
+                <td>(+) Ingresos Brutos del Negocio</td>
+                <td class="monto">${{ "{:,.2f}".format(datos.ingresos_mes) }}</td>
+            </tr>
+            <tr>
+                <td>(-) Costos Directos / Surtido / Insumos</td>
+                <td class="monto">-${{ "{:,.2f}".format(datos.costos_mes) }}</td>
+            </tr>
+            <tr>
+                <td>(-) Gastos Operativos del Negocio</td>
+                <td class="monto">-${{ "{:,.2f}".format(datos.gastos_negocio_mes) }}</td>
+            </tr>
+            <tr class="fila-total">
+                <td>(=) Utilidad Operativa del Negocio</td>
+                <td class="monto">${{ "{:,.2f}".format(datos.utilidad_negocio) }}</td>
+            </tr>
+            <tr>
+                <td>(-) Egresos Familiares (Gastos de casa)</td>
+                <td class="monto">-${{ "{:,.2f}".format(datos.gastos_familiares_mes) }}</td>
+            </tr>
+            <tr>
+                <td>(-) Abonos a Deudas / Proveedores</td>
+                <td class="monto">-${{ "{:,.2f}".format(datos.deudas_mes) }}</td>
+            </tr>
+            <tr class="fila-total">
+                <td>(=) Flujo Libre Real Mensual</td>
+                <td class="monto">${{ "{:,.2f}".format(datos.flujo_libre_real) }}</td>
+            </tr>
+        </table>
+
+        {% if datos.valor_equipo > 0 or datos.valor_inventario > 0 or datos.cuentas_cobrar > 0 %}
+        <div class="patrimonio-box">
+            <h3 style="margin-top: 0; border: none;">Respaldo Patrimonial y Cartera</h3>
+            <table class="tabla-resumen" style="margin: 0;">
+                <tr>
+                    <td>Valor estimado de Equipo / Mobiliario</td>
+                    <td class="monto">${{ "{:,.2f}".format(datos.valor_equipo) }}</td>
+                </tr>
+                <tr>
+                    <td>Valor estimado de Inventario / Mercancía</td>
+                    <td class="monto">${{ "{:,.2f}".format(datos.valor_inventario) }}</td>
+                </tr>
+                <tr>
+                    <td>Cuentas por cobrar / Fiado recuperable</td>
+                    <td class="monto">${{ "{:,.2f}".format(datos.cuentas_cobrar) }}</td>
+                </tr>
+            </table>
+        </div>
+        {% endif %}
+
+        <div style="text-align: center;">
+            <a href="/" class="btn-volver">Realizar otra evaluación</a>
+        </div>
+    </div>
+
+</body>
+</html>
