@@ -446,20 +446,20 @@
                     <input type="number" step="0.01" min="0" name="ingresos_adicionales" id="ingresos_adicionales" value="0">
                 </div>
 
-            <script>
-            function mostrarOtrosIngresos() {
-                const check = document.getElementById("check_otros_ingresos");
-                const bloque = document.getElementById("bloque_otros_ingresos");
-                const input = document.getElementById("ingresos_adicionales");
+                <script>
+                function mostrarOtrosIngresos() {
+                    const check = document.getElementById("check_otros_ingresos");
+                    const bloque = document.getElementById("bloque_otros_ingresos");
+                    const input = document.getElementById("ingresos_adicionales");
 
-                if (check.checked){
-                    bloque.style.display = "block";
-                } else {
-                    bloque.style.display = "none";
-                    input.value = 0;
+                    if (check.checked){
+                        bloque.style.display = "block";
+                    } else {
+                        bloque.style.display = "none";
+                        input.value = 0;
+                    }
                 }
-            }
-            </script>
+                </script>
 
                 <h4>Insumos o Consumibles (Opcional, si ocupas material)</h4>
                 <div class="fila-doble campo-grupo">
