@@ -241,13 +241,15 @@ def evaluar():
     montos_fam = [a_float(x) for x in request.form.getlist("fam_gasto_monto")]
     frecs_fam = request.form.getlist("fam_gasto_frec")
     gastos_familiares_mes = sum(convertir_a_mensual(m, f) for m, f in zip(montos_fam, frecs_fam))
+    ingresos_adicionales = a_float(request.form.get("ingresos_adicionales"))
 
     montos_deuda = [a_float(x) for x in request.form.getlist("deuda_monto")]
     frecs_deuda = request.form.getlist("deuda_frec")
     deudas_mes = sum(convertir_a_mensual(m, f) for m, f in zip(montos_deuda, frecs_deuda)) + pago_proveedores
+    ingresos_adicionales = a_float(request.form.get("ingresos_adicionales"))
 
     utilidad_negocio = ingresos_mes - costos_mes - gastos_negocio_mes
-    flujo_libre_real = utilidad_negocio - gastos_familiares_mes - deudas_mes
+    flujo_libre_real = (utilidad_negocio + ingresos_adicionales) - gastos_familiares_mes - deudas_mes
 
     if utilidad_negocio <= 0:
         alertas.append("El negocio actualmente no genera utilidad operativa positiva; los costos y gastos del local absorben todas las ventas.")

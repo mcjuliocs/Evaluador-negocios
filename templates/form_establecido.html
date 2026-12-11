@@ -292,6 +292,33 @@
                     </div>
                 </div>
 
+                <div class="campo-grupo">
+                    <label>
+                        <input type="checkbox" id="check_otros_ingresos" onchange="mostrarOtrosIngresos()">
+                        ¿Tienes otros ingresos adicionales fuera del negocio?
+                    </label>
+                </div>
+
+                <div class="campo-grupo" id="bloque_otros_ingresos" style="display: none; margin-top: 10xp;">
+                    <label for="ingresos_adicionales">Ingresa el monto mensual de tus otros ingresos ($):</label>
+                    <input type="number" step="0.01" min="0" name="ingresos_adicionales" id="ingresos_adicionales" value="0">
+                </div>
+
+                <script>
+                function mostrarOtrosIngresos() {
+                    const check = document.getElementById("check_otros_ingresos");
+                    const bloque = document.getElementById("bloque_otros_ingresos");
+                    const input = document.getElementById("ingresos_adicionales");
+
+                    if (check.checked){
+                        bloque.style.display = "block";
+                    } else {
+                        bloque.style.display = "none";
+                        input.value = 0;
+                    }
+                }
+                </script>
+
                 <h4>Control de Surtido</h4>
                 <div class="fila-doble campo-grupo">
                     <div>
