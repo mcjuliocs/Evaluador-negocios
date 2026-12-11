@@ -34,7 +34,9 @@ def convertir_a_mensual(monto, frecuencia):
 def obtener_negocios():
     sheet_id = "1x8ezG6dD-jHJdNYuzVDBzFrKLlpOjFmggPjgFpTf1V0"
     gid = "1035196503"
-    url = f"https://google.com{sheet_id}/export?format=csv&gid={gid}"
+    dominio = "https://google.com"
+    ruta = f"spreadsheets/d/{sheet_id}/export?format=cvs&gid={gid}"
+    url = dominio + ruta
     
     try:
         df = pd.read_csv(url)
