@@ -34,12 +34,14 @@ def convertir_a_mensual(monto, frecuencia):
 def obtener_negocios():
     sheet_id = "1x8ezG6dD-jHJdNYuzVDBzFrKLlpOjFmggPjgFpTf1V0"
     gid = "1035196503"
-    url = f"https://google.com{sheet_id}/export?format=csv&gid={gid}"
+    url = f"https://google.com{1x8ezG6dD-jHJdNYuzVDBzFrKLlpOjFmggPjgFpTf1V0}/export?format=csv&gid={1035196503}"
     
     try:
         df = pd.read_csv(url)
+        df.columns = df.columns.str.strip()
         return df.to_dict(orient="records")
-    except Exception:
+    except Exception as e:
+        print(f"Error al leer Google Sheets: {e}")
         return [
             {"el negocio": "Tienda de abarrotes", "el giro": "comercio"},
             {"el negocio": "Estética / Barbería", "el giro": "servicio"},
