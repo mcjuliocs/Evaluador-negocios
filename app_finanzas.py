@@ -238,18 +238,11 @@ def evaluar():
     cuentas_cobrar = a_float(p1.get("cuentas_por_cobrar"))
     pago_proveedores = a_float(p1.get("pago_proveedores_mes"))
 
+    ingresos_adicionales = a_float(p1.get("ingresos_adicionales"))
+
     montos_fam = [a_float(x) for x in request.form.getlist("fam_gasto_monto")]
     frecs_fam = request.form.getlist("fam_gasto_frec")
     gastos_familiares_mes = sum(convertir_a_mensual(m, f) for m, f in zip(montos_fam, frecs_fam))
-
-    montos_deuda = [a_float(x) for x in request.form.getlist("deuda_monto")]
-    frecs_deuda = request.form.getlist("deuda_frec")
-    deudas_mes = sum(convertir_a_mensual(m, f) for m, f in zip(montos_deuda, frecs_deuda)) + pago_proveedores
-    ingresos_adicionales = a_float(request.form.get("ingresos_adicionales"))
-
-    montos_fam = [a_float(x) for x in request.form.getlist("fam_gasto_monto")]
-    frecs_fam = request.form.getlist("fam_gasto_frec")
-    gastos_familiares_mes = sum(convertir_a_mensual(m, f) for m, f zip(montos_fam, frecs_fam))
 
     montos_deuda = [a_float(x) for x in request.form.getlist("deuda_monto")]
     frecs_deuda = request.form.getlist("deuda_frec")
@@ -271,7 +264,7 @@ def evaluar():
             "4. Otros Ingresos",
             "5. Gastos Casa",
             "6. Deudas Actuales",
-            "6. Flujo Libre Real"
+            "7. Flujo Libre Real"
         ],
         "Monto ($)": [
             ingresos_mes,
@@ -291,7 +284,7 @@ def evaluar():
         color="Concepto",
         title=f"Radiografía Financiera Mensual - {negocio}",
         text_auto=".2s",
-        color_discrete_sequence=["#5F8D75", "#E0A96D", "#D97B66", "#4A90E2" "#7BB7D6", "#9E7BB5", "#2E5A44"]
+        color_discrete_sequence=["#5F8D75", "#E0A96D", "#D97B66", "#4A90E2", "#7BB7D6", "#9E7BB5", "#2E5A44"]
     )
     fig.update_layout(showlegend=False, plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
     grafica_html = fig.to_html(full_html=False)
