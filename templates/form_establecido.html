@@ -447,10 +447,10 @@
                 </div>
 
                 <script>
-                function mostrarOtrosIngresos() {
-                    const check = document.getElementById("check_otros_ingresos");
-                    const bloque = document.getElementById("bloque_otros_ingresos");
-                    const input = document.getElementById("ingresos_adicionales");
+                function mostrarOtrosIngresos(checkbox) {
+                    const contenedorGiro = checkbox.closest('.campo-grupo').parentElement;
+                    const bloque = contenedorGiro.querySelector(".bloque_otros_ingresos");
+                    const input = contenedorGiro.querySelector(".input-otros-ingresos");
 
                     if (check.checked){
                         bloque.style.display = "block";
@@ -568,10 +568,10 @@
                 </div>
 
                 <script>
-                function mostrarOtrosIngresos() {
-                    const check = document.getElementById("check_otros_ingresos");
-                    const bloque = document.getElementById("bloque_otros_ingresos");
-                    const input = document.getElementById("ingresos_adicionales");
+                function mostrarOtrosIngresos(checkbox) {
+                    const contenedorGiro = checkbox.closest('.campo-grupo').parentElement;
+                    const bloque = contenedorGiro.querySelector(".bloque_otros_ingresos");
+                    const input = contenedorGiro.querySelector(".input-otros-ingresos");
 
                     if (check.checked){
                         bloque.style.display = "block";
