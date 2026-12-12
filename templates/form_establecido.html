@@ -305,14 +305,14 @@
 
                 <script>
                 function mostrarOtrosIngresos(checkbox) {
-                    const contenedorGiro = checkbox.closest('.campo-grupo').parentElement;
-                    const bloque = contenedorGiro.querySelector(".bloque_otros_ingresos");
-                    const input = contenedorGiro.querySelector(".input-otros-ingresos");
+                    const divCasilla = checkbox.closest('.campo-grupo');
+                    const bloqueMonto = divCasilla.nextElementSibling;
+                    const input = bloqueMonto.querySelector("input");
 
                     if (check.checked){
-                        bloque.style.display = "block";
+                        bloqueMonto.style.display = "block";
                     } else {
-                        bloque.style.display = "none";
+                        bloqueMonto.style.display = "none";
                         input.value = 0;
                     }
                 }
@@ -446,14 +446,14 @@
 
                 <script>
                 function mostrarOtrosIngresos(checkbox) {
-                    const contenedorGiro = checkbox.closest('.campo-grupo').parentElement;
-                    const bloque = contenedorGiro.querySelector(".bloque_otros_ingresos");
-                    const input = contenedorGiro.querySelector(".input-otros-ingresos");
+                    const divCasilla = checkbox.closest('.campo-grupo');
+                    const bloqueMonto = divCasilla.nextElementSibling;
+                    const input = bloqueMonto.querySelector("input");
 
                     if (check.checked){
-                        bloque.style.display = "block";
+                        bloqueMonto.style.display = "block";
                     } else {
-                        bloque.style.display = "none";
+                        bloqueMonto.style.display = "none";
                         input.value = 0;
                     }
                 }
@@ -566,14 +566,14 @@
 
                 <script>
                 function mostrarOtrosIngresos(checkbox) {
-                    const contenedorGiro = checkbox.closest('.campo-grupo').parentElement;
-                    const bloque = contenedorGiro.querySelector(".bloque_otros_ingresos");
-                    const input = contenedorGiro.querySelector(".input-otros-ingresos");
+                    const divCasilla = checkbox.closest('.campo-grupo');
+                    const bloqueMonto = divCasilla.nextElementSibling;
+                    const input = bloqueMonto.querySelector("input");
 
                     if (check.checked){
-                        bloque.style.display = "block";
+                        bloqueMonto.style.display = "block";
                     } else {
-                        bloque.style.display = "none";
+                        bloqueMonto.style.display = "none";
                         input.value = 0;
                     }
                 }
