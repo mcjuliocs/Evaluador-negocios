@@ -238,7 +238,8 @@ def evaluar():
     cuentas_cobrar = a_float(p1.get("cuentas_por_cobrar"))
     pago_proveedores = a_float(p1.get("pago_proveedores_mes"))
 
-    ingresos_adicionales = sum(a_float(x) x in p1.get("ingresos_adicionales", [])) if isinstance(p1.get("ingresos_adicionales"), list) else a_float(p1.get("ingresos_adicionales"))
+    val_ingresos = p1.get("ingresos_adicionales")
+    ingresos_adicionales = sum(a_float(x) for x in val_ingresos) if isinstance(val_ingresos, list) else a_float(val_ingresos)
 
     montos_fam = [a_float(x) for x in request.form.getlist("fam_gasto_monto")]
     frecs_fam = request.form.getlist("fam_gasto_frec")
