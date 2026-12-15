@@ -292,17 +292,18 @@
                     </div>
                 </div>
 
-                <div class="campo-grupo">
+                <div class="grupo-otros-ingresos" style="margin-top: 15px; margin-bottom: 15px;">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                        <input type="checkbox" id="check_otros_ingresos" onchange="toggleOtrosIngresos()">
+                        <input type="checkbox" onchange="toggleIngresos(this)">
                         <span>¿Tienes otros ingresos adicionales fuera del negocio?</span>
                     </label>
 
-                    <div id="caja_otros_ingresos" style="display: none; margin-top: 12px;">
-                        <label for="input_otros_ingresos">Ingresa el monto mensual de tus otros ingresos ($):</label>
-                        <input type="number" step="0.01" min="0" id="input_otros_ingresos" name="ingresos_adicionales" value="0">
+                    <div class="caja-otros-ingresos" style="display: none; margin-top: 10px;">
+                        <label>Ingresa el monto mensual de tus otros ingresos ($):</label>
+                        <input type="number" step="0.01" min="0" name="ingresos_adicionales" value="0">
                     </div>
                 </div>
+
 
                 <h4>Control de Surtido</h4>
                 <div class="fila-doble campo-grupo">
@@ -419,17 +420,17 @@
                     </div>
                 </div>
 
-                    <div class="campo-grupo">
+                    <div class="grupo-otros-ingresos" style="margin-top: 15px; margin-bottom: 15px;">
                         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                            <input type="checkbox" id="check_otros_ingresos" onchange="toggleOtrosIngresos()">
+                            <input type="checkbox" onchange="toggleIngresos(this)">
                             <span>¿Tienes otros ingresos adicionales fuera del negocio?</span>
                         </label>
 
-                    <div id="caja_otros_ingresos" style="display: none; margin-top: 12px;">
-                        <label for="input_otros_ingresos">Ingresa el monto mensual de tus otros ingresos ($):</label>
-                        <input type="number" step="0.01" min="0" id="input_otros_ingresos" name="ingresos_adicionales" value="0">
+                        <div class="caja-otros-ingresos" style="display: none; margin-top: 10px;">
+                                <label>Ingresa el monto mensual de tus otros ingresos ($):</label>
+                                <input type="number" step="0.01" min="0" name="ingresos_adicionales" value="0">
+                        </div>
                     </div>
-                </div>
 
                 <h4>Insumos o Consumibles (Opcional, si ocupas material)</h4>
                 <div class="fila-doble campo-grupo">
@@ -525,17 +526,18 @@
                     </div>
                 </div>
 
-                <div class="campo-grupo">
+                <div class="grupo-otros-ingresos" style="margin-top: 15px; margin-bottom: 15px;">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                        <input type="checkbox" id="check_otros_ingresos" onchange="toggleOtrosIngresos()">
+                        <input type="checkbox" onchange="toggleIngresos(this)">
                         <span>¿Tienes otros ingresos adicionales fuera del negocio?</span>
                     </label>
 
-                    <div id="caja_otros_ingresos" style="display: none; margin-top: 12px;">
-                        <label for="input_otros_ingresos">Ingresa el monto mensual de tus otros ingresos ($):</label>
-                        <input type="number" step="0.01" min="0" id="input_otros_ingresos" name="ingresos_adicionales" value="0">
+                    <div class="caja-otros-ingresos" style="display: none; margin-top: 10px;">
+                        <label>Ingresa el monto mensual de tus otros ingresos ($):</label>
+                            <input type="number" step="0.01" min="0" name="ingresos_adicionales" value="0">
                     </div>
                 </div>
+
 
                 <h4>Gastos Fijos del Taller / Local</h4>
                 <table>
@@ -613,12 +615,13 @@
     </div>
 
     <script>
-    function toggleOtrosIngresos() {
-        const check = document.getElementById("check_otros_ingresos");
-        const caja = document.getElementById("caja_otros_ingresos");
-        const input = document.getElementById("input_otros_ingresos");
+    function toggleIngresos(checkbox) {
 
-        if (check.checked) {
+        const contenedor = checkbox.closest(".grupo-otros-ingresos");
+        const caja = contenedor.querySelector(".caja-otros-ingresos");
+        const input = caja.querySelector("input");
+
+        if (checkbox.checked) {
             caja.style.display = "block";
             input.focus();
         } else {
@@ -626,25 +629,8 @@
             input.value = "0";
         }
     }
-
-    function cambiarGiro(giroSeleccionado) {
-        const bloques = {
-            "comercio": document.getElementById("bloque-comercio"),
-            "servicio": document.getElementById("bloque-servicio"),
-            "produccion": document.getElementById("bloque-produccion")
-        };
-
-        for (const [clave, contenedor] of Object.entries(bloques)) {
-            if (!contenedor) continue;
-            const esActivo = (clave === giroSeleccionado);
-            contenedor.style.display = esActivo ? "block" : "none";
-        
-            contenedor.querySelectorAll("input, select").forEach(el => {
-                el.disabled = !esActivo;
-            });
-        }
-    }
     </script>
+
 
     <script>
         function abrirModal(id) {
