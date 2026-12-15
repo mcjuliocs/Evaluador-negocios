@@ -251,6 +251,15 @@
                 <td>(=) Utilidad Operativa del Negocio</td>
                 <td class="monto">${{ "{:,.2f}".format(datos.utilidad_negocio) }}</td>
             </tr>
+
+            {% if datos.ingresos_adicionales > 0 %}
+                <div class="fila-desglose"> <!-- Usa la misma clase/etiqueta de tus otras filas -->
+                    <span>(+) Otros Ingresos Adicionales</span>
+                    <span>+${{ "{:,.2f}".format(datos.ingresos_adicionales) }}</span>
+                </div>
+            {% endif %}
+
+
             <tr>
                 <td>(-) Egresos Familiares (Gastos de casa)</td>
                 <td class="monto">-${{ "{:,.2f}".format(datos.gastos_familiares_mes) }}</td>
