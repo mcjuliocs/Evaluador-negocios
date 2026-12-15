@@ -2,9 +2,7 @@
 
 Aplicación web diseñada para ayudar a emprendedores y dueños de negocios a entender la salud financiera de su proyecto en 3 minutos, de forma clara y sin tecnicismos.
 
-🚀 **[Prueba la aplicación en vivo aquí](https://evaluador-negocios.onrender.com)**
-
-*(Arrastra y suelta aquí tu captura de pantalla de "un Respiro")*
+🚀 **[Prueba la aplicación en vivo aquí](https://evaluador-negocios.onrender.com)**
 
 ## ✨ Funcionalidades principales
 
